@@ -1,7 +1,7 @@
 import { Article, VideoItem } from '@/data/newsData';
 
-export const VERCEL_API_BASE_URL = 'https://kerala-dhesam-admin.vercel.app/api';
-export const RENDER_API_BASE_URL = 'https://backend-keraladesam.onrender.com/api'
+export const VERCEL_API_BASE_URL = 'https://backend-keraladesam.vercel.app/api';
+export const RENDER_API_BASE_URL = 'https://backend-keraladesam.vercel.app/api';
 export const LIVE_API_BASE_URL = RENDER_API_BASE_URL;
 let isLocalBackendOffline = false;
 
