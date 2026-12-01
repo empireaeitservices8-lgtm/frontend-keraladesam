@@ -1,7 +1,7 @@
 import { Article, VideoItem } from '@/data/newsData';
 
 export const VERCEL_API_BASE_URL = 'https://kerala-dhesam-admin.vercel.app/api';
-export const RENDER_API_BASE_URL = 'https://kerala-dhesam-admin.onrender.com/api';
+export const RENDER_API_BASE_URL = 'https://backend-keraladesam.onrender.com/api'
 export const LIVE_API_BASE_URL = RENDER_API_BASE_URL;
 let isLocalBackendOffline = false;
 
@@ -245,7 +245,7 @@ export function getCachedData<T>(key: string, allowStale = true): T | null {
           return parsed as T;
         }
       }
-    } catch {}
+    } catch { }
   }
   return null;
 }
@@ -258,7 +258,7 @@ export function setCachedData(key: string, data: any) {
       const serialized = JSON.stringify(entry);
       sessionStorage.setItem(`kd_${key}`, serialized);
       localStorage.setItem(`kd_${key}`, serialized);
-    } catch {}
+    } catch { }
   }
 }
 
@@ -291,7 +291,7 @@ export function recordDeletedArticleId(id: string) {
       set.add(cleanId);
       localStorage.setItem('kd_deleted_article_ids', JSON.stringify(Array.from(set)));
     }
-  } catch {}
+  } catch { }
 }
 
 export function getDeletedBreakingIds(): Set<string> {
@@ -323,7 +323,7 @@ export function recordDeletedBreakingId(id: string) {
       set.add(cleanId);
       localStorage.setItem('kd_deleted_breaking_ids', JSON.stringify(Array.from(set)));
     }
-  } catch {}
+  } catch { }
 }
 
 export function getDeletedVideoIds(): Set<string> {
@@ -355,7 +355,7 @@ export function recordDeletedVideoId(id: string) {
       set.add(cleanId);
       localStorage.setItem('kd_deleted_video_ids', JSON.stringify(Array.from(set)));
     }
-  } catch {}
+  } catch { }
 }
 
 export function isItemDeleted(
@@ -425,7 +425,7 @@ export function clearApiCache() {
           localStorage.removeItem(k);
         }
       });
-    } catch {}
+    } catch { }
   }
 }
 
@@ -489,7 +489,7 @@ export async function getArticles(params?: ArticleQueryParams): Promise<Article[
               fallback = parsed.filter((a: Article) => !isItemDeleted(a, deletedIds));
             }
           }
-        } catch {}
+        } catch { }
       }
       return fallback;
     }
@@ -566,7 +566,7 @@ export async function likeArticle(
     if (typeof window !== 'undefined') {
       try {
         sessionStorage.removeItem(`kd_article_${id}`);
-      } catch {}
+      } catch { }
     }
     return data;
   } catch (error) {
@@ -600,10 +600,10 @@ export async function getBreakingNews(bypassCache?: boolean): Promise<string[]> 
         const rawList = Array.isArray(data.headlines)
           ? data.headlines
           : Array.isArray(data.data)
-          ? data.data
-          : Array.isArray(data)
-          ? data
-          : [];
+            ? data.data
+            : Array.isArray(data)
+              ? data
+              : [];
 
         const seen = new Set<string>();
         const uniqueHeadlines: string[] = [];
@@ -631,7 +631,7 @@ export async function getBreakingNews(bypassCache?: boolean): Promise<string[]> 
               fallback = parsed.filter((h: string) => !deletedIds.has(h));
             }
           }
-        } catch {}
+        } catch { }
       }
       if (fallback.length === 0) {
         fallback = DEFAULT_BREAKING_HEADLINES.filter((h) => !deletedIds.has(h));
@@ -860,7 +860,7 @@ export async function adminDeleteArticle(
           }
         }
         sessionStorage.removeItem(`kd_article_${cleanId}`);
-      } catch {}
+      } catch { }
     }
 
     const baseUrl = getApiBaseUrl();
@@ -891,7 +891,7 @@ export async function adminGetArticles(): Promise<Article[]> {
         (a: Article) => !isItemDeleted(a, deletedIds)
       );
       if (typeof window !== 'undefined') {
-        try { localStorage.setItem('kd_admin_articles', JSON.stringify(list)); } catch {}
+        try { localStorage.setItem('kd_admin_articles', JSON.stringify(list)); } catch { }
       }
       return list;
     }
@@ -908,7 +908,7 @@ export async function adminGetArticles(): Promise<Article[]> {
           return parsed.filter((a: Article) => !isItemDeleted(a, deletedIds));
         }
       }
-    } catch {}
+    } catch { }
   }
   return [];
 }
@@ -926,7 +926,7 @@ export async function adminGetRawBreaking(): Promise<Array<{ _id: string; headli
       const rawList = Array.isArray(data.headlines) ? data.headlines : Array.isArray(data.data) ? data.data : Array.isArray(data) ? data : [];
       const filtered = rawList.filter((b: any) => !isItemDeleted(b, deletedIds));
       if (typeof window !== 'undefined') {
-        try { localStorage.setItem('kd_admin_breaking', JSON.stringify(filtered)); } catch {}
+        try { localStorage.setItem('kd_admin_breaking', JSON.stringify(filtered)); } catch { }
       }
       return filtered;
     }
@@ -943,7 +943,7 @@ export async function adminGetRawBreaking(): Promise<Array<{ _id: string; headli
           return parsed.filter((b: any) => !isItemDeleted(b, deletedIds));
         }
       }
-    } catch {}
+    } catch { }
   }
   return [];
 }
@@ -991,7 +991,7 @@ export async function adminDeleteBreaking(
             localStorage.setItem('kd_breaking_news', JSON.stringify(remaining.map((b: any) => b.headline)));
           }
         }
-      } catch {}
+      } catch { }
     }
 
     const baseUrl = getApiBaseUrl();
@@ -1100,7 +1100,7 @@ export async function getVideos(params?: { category?: string; limit?: number; pa
               fallback = parsed.filter((v: VideoItem) => !isItemDeleted(v, deletedIds));
             }
           }
-        } catch {}
+        } catch { }
       }
       return fallback;
     }
@@ -1210,7 +1210,7 @@ export async function adminDeleteVideo(
             localStorage.setItem('kd_home_videos', JSON.stringify(remaining));
           }
         }
-      } catch {}
+      } catch { }
     }
 
     const baseUrl = getApiBaseUrl();
@@ -1241,7 +1241,7 @@ export async function adminGetVideos(): Promise<VideoItem[]> {
         (v: VideoItem) => !isItemDeleted(v, deletedIds)
       );
       if (typeof window !== 'undefined') {
-        try { localStorage.setItem('kd_admin_videos', JSON.stringify(list)); } catch {}
+        try { localStorage.setItem('kd_admin_videos', JSON.stringify(list)); } catch { }
       }
       return list;
     }
@@ -1258,7 +1258,7 @@ export async function adminGetVideos(): Promise<VideoItem[]> {
           return parsed.filter((v: any) => !isItemDeleted(v, deletedIds));
         }
       }
-    } catch {}
+    } catch { }
   }
   return [];
 }
@@ -1364,7 +1364,7 @@ export async function adminDeleteSubscriber(
             localStorage.setItem('kd_admin_subscribers', JSON.stringify(remaining));
           }
         }
-      } catch {}
+      } catch { }
     }
 
     const baseUrl = getApiBaseUrl();
@@ -1504,7 +1504,7 @@ export async function adminDeleteAdInquiry(
             localStorage.setItem('kd_admin_ads', JSON.stringify(remaining));
           }
         }
-      } catch {}
+      } catch { }
     }
 
     const baseUrl = getApiBaseUrl();
@@ -1584,15 +1584,15 @@ export async function getRealPhotoStory(bypassCache?: boolean): Promise<PhotoSto
       if (local) {
         localCustomStory = JSON.parse(local);
       }
-    } catch {}
+    } catch { }
   }
 
   const existingStory =
     (localCustomStory && Array.isArray(localCustomStory.images) && localCustomStory.images.length > 0)
       ? localCustomStory
       : (cached && Array.isArray(cached.images) && cached.images.length > 0)
-      ? cached
-      : null;
+        ? cached
+        : null;
 
   const fetchTask = async () => {
     try {
@@ -1771,17 +1771,17 @@ export async function getRealLiveTv(): Promise<LiveTvConfig> {
       const data = await res.json();
       if (data && data.videoId) {
         if (typeof window !== 'undefined') {
-          try { localStorage.setItem('kd_live_tv_config', JSON.stringify(data)); } catch {}
+          try { localStorage.setItem('kd_live_tv_config', JSON.stringify(data)); } catch { }
         }
         return data;
       }
     }
-  } catch {}
+  } catch { }
   if (typeof window !== 'undefined') {
     try {
       const stored = localStorage.getItem('kd_live_tv_config');
       if (stored) return JSON.parse(stored);
-    } catch {}
+    } catch { }
   }
   return fallback;
 }
@@ -1806,7 +1806,7 @@ export async function adminUpdateLiveTv(
     const data = await res.json();
     if (res.ok && data.success) {
       if (typeof window !== 'undefined') {
-        try { localStorage.setItem('kd_live_tv_config', JSON.stringify(data)); } catch {}
+        try { localStorage.setItem('kd_live_tv_config', JSON.stringify(data)); } catch { }
       }
       return { success: true, data };
     }

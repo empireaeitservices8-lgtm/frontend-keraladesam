@@ -146,6 +146,24 @@ export default function Footer() {
 
               {/* Phone numbers */}
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+
+                {/* WhatsApp */}
+                <a
+                  href="https://wa.me/message/PZQ2R5XXXYLCL1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1 transition-colors hover:text-opinion-ochre"
+                >
+                  <svg
+                    className="w-3.5 h-3.5 text-[#25D366] fill-current"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M17.472 14.382c-.301-.15-1.78-.877-2.056-.978-.276-.1-.477-.15-.678.15-.2.301-.777.978-.953 1.18-.175.201-.351.226-.652.075-.301-.15-1.272-.469-2.423-1.496-.896-.799-1.5-1.786-1.677-2.088-.175-.301-.019-.464.132-.614.135-.135.301-.351.451-.527.15-.175.2-.301.301-.501.1-.201.05-.376-.025-.526-.075-.15-.677-1.633-.928-2.238-.244-.589-.493-.509-.678-.519-.175-.01-.376-.01-.577-.01-.201 0-.527.075-.802.376-.276.301-1.053 1.029-1.053 2.508s1.078 2.909 1.229 3.11c.15.201 2.122 3.24 5.141 4.544.718.31 1.279.495 1.716.634.721.229 1.377.197 1.896.119.579-.087 1.78-.727 2.031-1.43.25-.702.25-1.304.175-1.43-.075-.125-.276-.201-.577-.351zM12.04 21.785a9.71 9.71 0 0 1-4.966-1.356l-.356-.211-3.693.969.986-3.6-.231-.368A9.728 9.728 0 0 1 2.303 12.05C2.303 6.677 6.666 2.314 12.04 2.314c2.603 0 5.05 1.014 6.892 2.856a9.686 9.686 0 0 1 2.854 6.88c0 5.374-4.363 9.735-9.746 9.735zm8.307-16.64A11.66 11.66 0 0 0 12.04.314C5.565.314.298 5.58.298 12.05c0 2.067.538 4.086 1.56 5.867L0 23.703l5.968-1.566a11.69 11.69 0 0 0 5.772 1.618h.005c6.474 0 11.741-5.267 11.741-11.737c0-3.136-1.222-6.084-3.439-8.303z" />
+                  </svg>
+                  WhatsApp
+                </a>
+
+                {/* Phone 1 */}
                 <a
                   href="tel:+919387478887"
                   className="flex items-center gap-1 transition-colors hover:text-opinion-ochre"
@@ -154,6 +172,7 @@ export default function Footer() {
                   +91 9387478887
                 </a>
 
+                {/* Phone 2 */}
                 <a
                   href="tel:+919847053700"
                   className="flex items-center gap-1 transition-colors hover:text-opinion-ochre"
@@ -161,6 +180,7 @@ export default function Footer() {
                   <Phone className="h-3.5 w-3.5 shrink-0 text-opinion-ochre" />
                   +91 9847053700
                 </a>
+
               </div>
 
 
@@ -188,14 +208,14 @@ export default function Footer() {
               </div>
             </div>
 
-            
+
           </div>
 
           {/* Newsletter Box */}
           <div className="lg:col-span-7 w-full min-w-0 h-fit min-h-[280px] self-start rounded-md border border-white/10 bg-[#17283e] p-5 sm:p-7 md:p-8 flex flex-col justify-center">
 
             <h3 className="text-lg sm:text-xl md:text-2xl font-bold leading-relaxed mb-5">
-              വാർത്തകൾ ലഭിക്കുന്നതിനായി കേരളദേശം ഔദ്യോഗിക
+              വാർത്തകൾ നൽകുന്നതിനും ലഭിക്കുന്നതിനായി കേരളദേശം ഔദ്യോഗിക
               വെബ്സൈറ്റിൽ ബന്ധപ്പെടുക
             </h3>
 
