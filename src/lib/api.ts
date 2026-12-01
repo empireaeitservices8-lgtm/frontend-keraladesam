@@ -575,13 +575,7 @@ export async function likeArticle(
   }
 }
 
-export const DEFAULT_BREAKING_HEADLINES: string[] = [
-  'വയനാട് പുനരധിവാസം: സമഗ്ര പാക്കേജ് ഉടൻ പ്രഖ്യാപിക്കുമെന്ന് കേന്ദ്രം; കേരളത്തിന് പ്രത്യേക പരിഗണന',
-  'സംസ്ഥാനത്ത് ഇന്ധന സെസ് കുറച്ചേക്കും: ബജറ്റിന് മുന്നോടിയായി ധനവകുപ്പിന്റെ നിർണായക നീക്കം',
-  'യൂണിവേഴ്സിറ്റി യൂണിയൻ തെരഞ്ഞെടുപ്പിൽ വിദ്യാർത്ഥി സംഘടനകൾക്ക് വൻ മുന്നേറ്റം',
-  'പെരിയാറിലെ ജലനിരപ്പ് നിയന്ത്രണവിധേയം; മുൻകരുതൽ നടപടികൾ ഊർജ്ജിതമാക്കി ദുരന്തനിവാരണ അതോറിറ്റി',
-  'ഐഎസ്ആർഒയുടെ അടുത്ത ചാന്ദ്ര ദൗത്യം 70% ചെലവ് കുറഞ്ഞത്: ശാസ്ത്രജ്ഞർക്ക് അഭിനന്ദനം',
-];
+export const DEFAULT_BREAKING_HEADLINES: string[] = [];
 
 export async function getBreakingNews(bypassCache?: boolean): Promise<string[]> {
   const cacheKey = 'breaking_headlines';
@@ -632,9 +626,6 @@ export async function getBreakingNews(bypassCache?: boolean): Promise<string[]> 
             }
           }
         } catch { }
-      }
-      if (fallback.length === 0) {
-        fallback = DEFAULT_BREAKING_HEADLINES.filter((h) => !deletedIds.has(h));
       }
       return fallback;
     }
