@@ -215,8 +215,7 @@ export default function Footer() {
           <div className="lg:col-span-7 w-full min-w-0 h-fit min-h-[280px] self-start rounded-md border border-white/10 bg-[#17283e] p-5 sm:p-7 md:p-8 flex flex-col justify-center">
 
             <h3 className="text-lg sm:text-xl md:text-2xl font-bold leading-relaxed mb-5">
-              വാർത്തകൾ നൽകുന്നതിനും ലഭിക്കുന്നതിനായി കേരളദേശം ഔദ്യോഗിക
-              വെബ്സൈറ്റിൽ ബന്ധപ്പെടുക
+              വാർത്തകൾ നൽകുന്നതിനായി കേരളദേശം ഓഫീസുമായി ബന്ധപ്പെടുക
             </h3>
 
             {subscribed ? (
